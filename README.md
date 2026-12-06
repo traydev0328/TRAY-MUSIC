@@ -1,44 +1,54 @@
 # TRAY MUSIC
 
-Galaxy S23 Ultra / Galaxy Watch5 Pro 개인 전용 음악 관리 앱.
+[한국어 (README.ko.md)](README.ko.md) · **English**
 
-> 같은 저장소의 별도 프로젝트: [`tray-fps/`](tray-fps/README.md) — 모바일·PC 웹 3D FPS **TRAY BLACK RAIN** (싱글 + 멀티 협동, GitHub Pages 배포)
- 기준 문서: `docs/TRAY_MUSIC_ULTIMATE_v1.0.md`
+A personal music manager for **Galaxy S23 Ultra** and **Galaxy Watch5 Pro**: local library and playlist control,
+automatic sync, EQ, lyrics and visualisation, plus a Wear OS remote. The same repository also holds
+[`tray-fps/`](tray-fps/README.md) — **TRAY BLACK RAIN**, a browser 3D FPS for mobile and PC with single-player and
+co-op multiplayer, published to GitHub Pages.
 
-## 현재 상태 (정직한 표시)
+Reference document: `docs/TRAY_MUSIC_ULTIMATE_v1.0.md`
 
-| 단계 | 상태 |
+## Honest status
+
+| Stage | State |
 |---|---|
-| P0 휴대폰 기본 앱 | 구현 · CI 빌드 통과 · 실기기 미검증 |
-| P1 자동 동기화/허가 음원 매칭/EQ·가사·시각화 | 구현(크로스페이드·Commons/Archive 제외) · CI 통과 · 실기기 미검증 |
-| P2 Wear OS 앱/전송/AAC 변환/리모컨 | 구현 · CI 통과 · 실기기 미검증 |
-| P3 실기기 장애 테스트·안정화 | **실기기 필요 — 미완료** (`docs/TEST_PLAN.md`) |
+| P0 core phone app | Implemented · CI build passing · not yet verified on a real device |
+| P1 auto sync / licensed-track matching / EQ, lyrics, visualisation | Implemented (crossfade and Commons/Archive excluded) · CI passing · not verified on device |
+| P2 Wear OS app / transfer / AAC conversion / remote | Implemented · CI passing · not verified on device |
+| P3 real-device failure testing and stabilisation | **Needs real devices — not done** (`docs/TEST_PLAN.md`) |
 
-기능별 상세 상태는 [`docs/STATUS.md`](docs/STATUS.md).
+Per-feature detail: [`docs/STATUS.md`](docs/STATUS.md).
 
-## APK 받는 법 (GitHub Actions)
+## Getting the APKs (GitHub Actions)
 
-1. 저장소 **Actions** 탭 → `Build TRAY MUSIC APK` → 최신 실행(초록 체크) 클릭
-2. 하단 **Artifacts** 의 `TRAY_MUSIC_APKS` 다운로드 → 압축 해제
-   - `TRAY_MUSIC_MOBILE.apk` → 휴대폰에 설치 ('출처를 알 수 없는 앱 설치' 허용)
-   - `TRAY_MUSIC_WEAR.apk` → 워치에 adb 로 설치 (`docs/SETUP_GOOGLE_CLOUD.md` ⑤)
+1. Repository **Actions** tab → `Build TRAY MUSIC APK` → latest green run.
+2. Download the `TRAY_MUSIC_APKS` artifact and unzip it:
+   - `TRAY_MUSIC_MOBILE.apk` → install on the phone (allow "install unknown apps").
+   - `TRAY_MUSIC_WEAR.apk` → install on the watch over adb (`docs/SETUP_GOOGLE_CLOUD.md` §5).
 
-Google 로그인을 쓰려면 **서명 키 Secrets 등록 + Google Cloud 설정**이 필요합니다 → [`docs/SETUP_GOOGLE_CLOUD.md`](docs/SETUP_GOOGLE_CLOUD.md)
+Google sign-in needs the signing-key secrets registered and a Google Cloud setup — see
+[`docs/SETUP_GOOGLE_CLOUD.md`](docs/SETUP_GOOGLE_CLOUD.md).
 
-## 로컬 빌드 (Windows 11)
+## Local build (Windows 11)
 
 ```powershell
-# Android Studio(최신 안정판) 설치 후 이 폴더를 Open
-# 또는 PowerShell 에서:
+# Open this folder in Android Studio (latest stable), or from PowerShell:
 .\scripts\build-mobile.ps1
 ```
 
-## 기술 스택
+## Stack
 
-Kotlin 2.1 · Jetpack Compose (Material3) · Media3 ExoPlayer/MediaSession · Room · WorkManager · DataStore · OkHttp · Google Identity AuthorizationClient · YouTube Data API v3
+Kotlin 2.1 · Jetpack Compose (Material3) · Media3 ExoPlayer/MediaSession · Room · WorkManager · DataStore · OkHttp ·
+Google Identity AuthorizationClient · YouTube Data API v3
 
-## 정책
+## Policy
 
-- YouTube는 **메타데이터 조회 + 공식 앱/웹 재생 연결**만 합니다. YouTube 오디오 추출·변환·다운로드는 구현하지 않습니다.
-- 다운로드는 사용자가 **이용 권한 근거를 입력·확인한 https 직접 URL**만 처리합니다.
-- 비밀값(`secrets.properties`, `keystore.properties`, `*.jks`)은 Git에 올리지 않습니다.
+- YouTube is used for **metadata lookup and opening the official app/web player only**. No audio extraction,
+  conversion or download is implemented.
+- Downloads handle only **direct https URLs whose usage rights the user has entered and confirmed**.
+- Secrets (`secrets.properties`, `keystore.properties`, `*.jks`) are never committed.
+
+## License
+
+MIT — Copyright (c) 2026 TRAY. See [`LICENSE`](LICENSE).
